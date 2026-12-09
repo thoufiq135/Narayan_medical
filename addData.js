@@ -116,7 +116,7 @@ router.post("/past-data", upload.single("image"), async (req, res) => {
         });
     }
 });
-router.post("/known-data",upload.single("image"), async (req, res) => {
+router.post("/known-data", async (req, res) => {
     try {
 console.log(req.body);
 
@@ -126,13 +126,6 @@ console.log(req.body);
             return res.status(400).json({
                 success: false,
                 message: "All fields are required"
-            });
-        }
-
-        if (!req.file) {
-            return res.status(400).json({
-                success: false,
-                message: "Image is required"
             });
         }
 
@@ -149,46 +142,7 @@ console.log(req.body);
             });
         }
         console.log(employee.rows[0])
-// console.log(target.id)
-//         // Check target employee
-//         if (target.id == employee_id) {
-
-//             let chatId;
-//             let location;
-//             let camera;
-
-//             if (cam !== "bv") {
-//                 chatId = process.env.CHAT_ID;
-//                 location = "N.G.O Colony";
-//                 camera = "002";
-//             } else {
-//                 chatId = "755465060" ;
-//                 location = "B.V Nagar";
-//                 camera = "001";
-//             }
   
-//                 await bot.sendPhoto(
-//                 chatId,
-//                 req.file.buffer,
-//                 {
-//                     caption: `⚠️ Target face detected
-
-// 📍 Location: ${location}
-// 📷 Camera: ${camera}
-// 🕒 Time: ${time}
-// 🆔 Employee ID: ${employee_id}`
-//                 },
-//                 {
-//                     filename: req.file.originalname,
-//                     contentType: req.file.mimetype
-//                 }
-//             );
-
-//             console.log("Telegram image sent successfully");
-     
-             
-            // SEND IMAGE DIRECTLY TO TELEGRAM
-       
 const emp = employee.rows[0];
         // Store attendance
         await pool.query(
